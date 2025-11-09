@@ -1,0 +1,110 @@
+/* Tailwind v4 entry */
+@import "tailwindcss";
+/* (Optional, but silences certain @apply/reference checks if you add any later) */
+@reference "tailwindcss";
+
+/* ===================== */
+/* THEME TOKENS (DARK)   */
+/* ===================== */
+:root {
+  --primary: #00FF9C;    /* Neon Green */
+  --secondary: #9B5CFF;  /* Electric Purple */
+  --accent: #00E5FF;     /* Cyan/Teal */
+
+  --bg: #0A0B0D;         /* Dark BG */
+  --text: #E5E7EB;       /* Text on dark */
+  --muted: #9CA3AF;
+
+  --card: #111217;
+  --border: #1b1d23;
+  --pill: rgba(0,0,0,0.30);
+}
+
+/* ===================== */
+/* THEME TOKENS (LIGHT)  */
+/* ===================== */
+.theme-light {
+  --bg: #F9FAFB;     /* Light BG */
+  --text: #111827;   /* Text on light */
+  --muted: #6B7280;
+
+  --card: #ffffff;
+  --border: #E5E7EB;
+  --pill: rgba(0,0,0,0.05);
+}
+
+/* Base */
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+html, body { overflow-x: hidden; }
+* { box-sizing: border-box; }
+img, svg, video, canvas { max-width: 100%; height: auto; }
+
+/* Page background gradients (match reference) */
+body::before{
+  content:"";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1200px 600px at 85% 0%, rgba(155,92,255,0.14), transparent 60%),
+    radial-gradient(1000px 520px at 15% 100%, rgba(0,229,255,0.10), transparent 60%),
+    radial-gradient(900px 500px at 0% 0%, rgba(0,255,156,0.12), transparent 60%);
+  z-index: 0;
+}
+
+/* Simple helpers (no @apply) */
+.soft-border { border: 1px solid var(--border); }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.chip {
+  border-radius: 8px;           /* ~rounded-md */
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 1;
+  background: var(--pill);
+  border: 1px solid var(--border);
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.btn-primary {
+  background: var(--primary);
+  color: #000;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-weight: 600;
+}
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-weight: 600;
+}
+
+/* Typography (desktop spec) */
+h1 { font-size: 36px; font-weight: 700; line-height: 1.1; }
+h2 { font-size: 28px; font-weight: 600; line-height: 1.2; }
+h3 { font-size: 20px; font-weight: 600; line-height: 1.25; }
+p  { font-size: 14px; line-height: 1.55; }
+
+/* 3D helpers for flip effect */
+.perspective-1000 { perspective: 1000px; }
+.preserve-3d { transform-style: preserve-3d; }
+
+/* progress glider */
+.glider {
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 999px;
+  transform-origin: left;
+}
